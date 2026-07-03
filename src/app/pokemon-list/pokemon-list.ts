@@ -18,12 +18,14 @@ export class PokemonList implements OnInit, OnDestroy {
   error: string | null = null;
 
   currentPage: number = 1;
-  pageSize: number = 20;
+  pageSize: number = 25;
   selectedType: string = 'all';
 
   private searchSubject$ = new Subject<string>();
   isSearching: boolean = false;
-  typeList: string[]= ['all','water', 'fire', 'grass', 'poison', 'flying', 'bug', 'normal'];
+  typeList: string[]= ['all', 'fire', 'water', 'grass', 'electric', 'poison', 
+  'flying', 'bug', 'normal', 'ground', 'rock', 'psychic', 
+  'ice', 'ghost', 'dragon', 'steel', 'fighting', 'fairy'];
 
   constructor(private pokemonService : Pokemon, private  cdr: ChangeDetectorRef ){}
 
@@ -46,7 +48,7 @@ export class PokemonList implements OnInit, OnDestroy {
 
     const offset = (this.currentPage - 1) * this.pageSize;
 
-    this.pokemonService.getPokemons(20, 0).subscribe({
+    this.pokemonService.getPokemons(this.pageSize, offset).subscribe({
       next: (data: PokemonDetail[]) =>{
         this.pokemons = data;
         this.displayedPokemons = data;
@@ -106,10 +108,10 @@ export class PokemonList implements OnInit, OnDestroy {
   filterByType(type: string): void{
     this.selectedType = type;
     if (type === 'all'){
-      this.displayedPokemons = this.pokemons;
+      this.displayedPokemons = [...this.pokemons];
     }else{
-      this.displayedPokemons = this.pokemons.filter(Pokemon =>
-        Pokemon.types.some(ty => ty.type.name === type)
+      this.displayedPokemons = this.pokemons.filter(p =>
+        p.types && p.types.some(ty => ty.type.name === type)
       );
     } 
     this.cdr.markForCheck();

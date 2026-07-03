@@ -1,4 +1,4 @@
-/* --- Estilos Generales del Contenedor --- */
+
 .pokedex-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -27,7 +27,7 @@
   font-size: 1rem;
 }
 
-/* --- Barra de Búsqueda (Buscador) --- */
+
 .search-container {
   max-width: 500px;
   margin: 0 auto 24px auto;
@@ -50,7 +50,7 @@
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* --- Navegación de Tipos (Nav) --- */
+
 .type-nav {
   display: flex;
   justify-content: center;
@@ -76,14 +76,14 @@
   color: #212529;
 }
 
-/* Estados activos del Filtro */
+
 .type-nav-btn.active-type {
   background-color: #212529;
   color: #ffffff;
   border-color: #212529;
 }
 
-/* --- Estados Visuales (Carga / Error) --- */
+
 .state-container {
   display: flex;
   flex-direction: column;
@@ -143,7 +143,6 @@
   background-color: #7f1d1d;
 }
 
-/* --- Grid de Componentes --- */
 .pokemon-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -151,7 +150,6 @@
   margin-bottom: 40px;
 }
 
-/* --- Tarjeta Física --- */
 .pokemon-card {
   background-color: #ffffff;
   border: 1px solid #e9ecef;
@@ -252,17 +250,18 @@
   color: #495057;
 }
 
-/* Paleta por atributos directos */
-.type-badge[data-type="fire"] { background-color: #ffedd5; color: #ea580c; }
-.type-badge[data-type="water"] { background-color: #e0f2fe; color: #0284c7; }
-.type-badge[data-type="grass"] { background-color: #dcfce7; color: #16a34a; }
-.type-badge[data-type="electric"] { background-color: #fef9c3; color: #ca8a04; }
-.type-badge[data-type="poison"] { background-color: #f3e8ff; color: #9333ea; }
-.type-badge[data-type="flying"] { background-color: #f0f4ff; color: #4f46e5; }
-.type-badge[data-type="bug"] { background-color: #fef3c7; color: #d97706; }
-.type-badge[data-type="normal"] { background-color: #f3f4f6; color: #4b5563; }
 
-/* --- Paginación al Pie de la Aplicación --- */
+.type-badge[data-type="ground"], .type-nav-btn[data-type="ground"] { background-color: #f5e0b7; color: #8b5a2b; }
+.type-badge[data-type="rock"], .type-nav-btn[data-type="rock"] { background-color: #d1c7a3; color: #786d48; }
+.type-badge[data-type="psychic"], .type-nav-btn[data-type="psychic"] { background-color: #ffb7d5; color: #c71585; }
+.type-badge[data-type="ice"], .type-nav-btn[data-type="ice"] { background-color: #e0ffff; color: #008b8b; }
+.type-badge[data-type="ghost"], .type-nav-btn[data-type="ghost"] { background-color: #e6e6fa; color: #4b0082; }
+.type-badge[data-type="dragon"], .type-nav-btn[data-type="dragon"] { background-color: #e0e0ff; color: #4169e1; }
+.type-badge[data-type="steel"], .type-nav-btn[data-type="steel"] { background-color: #f0f0f0; color: #708090; }
+.type-badge[data-type="fighting"], .type-nav-btn[data-type="fighting"] { background-color: #ffe4e1; color: #b22222; }
+.type-badge[data-type="fairy"], .type-nav-btn[data-type="fairy"] { background-color: #fff0f5; color: #ff69b4; }
+
+
 .pagination-footer {
   display: flex;
   justify-content: center;
@@ -303,7 +302,6 @@
   color: #212529;
 }
 
-/* --- Animaciones de Carga --- */
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
