@@ -1,0 +1,101 @@
+<div class="pokedex-container">
+  
+  <header class="pokedex-header">
+    <h1>PokéDex</h1>
+  </header>
+ 
+  <div class="search-container">
+    <input 
+      type="text" 
+      placeholder="Buscar Pokémon por nombre..." 
+      class="search-input"
+      (input)="onSearchChange($event)"
+    />
+  </div>
+
+  
+  <nav class="type-nav" *ngIf="!isSearching">
+    <button 
+      *ngFor="let type of typeList" 
+      class="type-nav-btn"
+      [class.active-type]="selectedType === type"
+      [attr.data-type]="type"
+      (click)="filterByType(type)"
+    >
+      {{ type | titlecase }}
+    </button>
+  </nav>
+  
+  <div *ngIf="loading" class="state-container loading-state">
+    <div class="spinner"></div>
+    <p>Sincronizando flujos de datos...</p>
+  </div>
+
+  
+  <div *ngIf="error" class="state-container error-state">
+    <span class="error-icon">⚠️</span>
+    <p>{{ error }}</p>
+    <button *ngIf="!isSearching" (click)="loadPokemons()" class="btn-retry">Reintentar</button>
+  </div>
+ 
+  <div *ngIf="!loading && !error" class="pokemon-grid">
+    <div class="pokemon-card" *ngFor="let pokemon of displayedPokemons">
+      
+      <div class="card-image-box">
+        <img 
+          [src]="pokemon.sprites.other?.['official-artwork']?.front_default || pokemon.sprites.front_default" 
+          [alt]="pokemon.name"
+          loading="lazy"
+        />
+      </div>
+
+      <div class="card-content">
+        <span class="pokemon-id">#{{ pokemon.id | number:'3.0-0' }}</span>
+        <h2 class="pokemon-name">{{ pokemon.name | titlecase }}</h2>
+        
+        <ul class="pokemon-specs">
+          <li>
+            <span class="spec-label">Altura:</span> 
+            <span class="spec-value">{{ pokemon.height / 10 }} m</span>
+          </li>
+          <li>
+            <span class="spec-label">Peso:</span> 
+            <span class="spec-value">{{ pokemon.weight / 10 }} kg</span>
+          </li>
+          <li>
+            <span class="spec-label">Base XP:</span> 
+            <span class="spec-value">{{ pokemon.base_experience }} pts</span>
+          </li>
+          <li>
+            <span class="spec-label">Tipos:</span> 
+            <span class="spec-value flex-types">
+              <span *ngFor="let t of pokemon.types" class="type-badge" [attr.data-type]="t.type.name">
+                {{ t.type.name | titlecase }}
+              </span>
+            </span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+
+
+  <footer class="pagination-footer" *ngIf="!isSearching && !loading">
+    <button 
+      class="page-btn" 
+      [disabled]="currentPage === 1" 
+      (click)="prevPage()"
+    >
+      Anterior
+    </button>
+    <span class="page-info">Página {{ currentPage }}</span>
+    <button 
+      class="page-btn" 
+      (click)="nextPage()"
+    >
+      Siguiente
+    </button>
+  </footer>
+
+</div>
