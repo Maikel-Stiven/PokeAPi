@@ -18,14 +18,13 @@ export class PokemonList implements OnInit, OnDestroy {
   error: string | null = null;
 
   currentPage: number = 1;
-  pageSize: number = 25;
+  pageSize: number = 20;
   selectedType: string = 'all';
 
   private searchSubject$ = new Subject<string>();
   isSearching: boolean = false;
   typeList: string[]= ['all', 'fire', 'water', 'grass', 'electric', 'poison', 
-  'flying', 'bug', 'normal', 'ground', 'rock', 'psychic', 
-  'ice', 'ghost', 'dragon', 'steel', 'fighting', 'fairy'];
+  'flying', 'bug', 'normal'];
 
   constructor(private pokemonService : Pokemon, private  cdr: ChangeDetectorRef ){}
 
@@ -66,7 +65,7 @@ export class PokemonList implements OnInit, OnDestroy {
 
   private initSearchStream(): void {
     this.searchSubject$.pipe(
-      debounceTime(400), 
+      debounceTime(300), 
       distinctUntilChanged(), 
       switchMap((term: string) => {
         if (!term.trim()) {
